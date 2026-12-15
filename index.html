@@ -16,7 +16,20 @@ article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}ar
 .lane output{font-size:14px;color:#476060}
 .group summary{cursor:default;font-size:14px;color:#125647;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
-#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}#tracks .lane{padding:15px;margin-top:10px}.mini{height:58px;display:flex;align-items:end;gap:3px}.mini i{flex:1;border-radius:3px 3px 0 0}#raceSummary{background:#214749;padding:12px;border-radius:12px;color:#e4ffc2}#raceSummary p{margin:6px 0}</style>
+#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}#tracks .lane{padding:15px;margin-top:10px}.mini{height:58px;display:flex;align-items:end;gap:3px}.mini i{flex:1;border-radius:3px 3px 0 0}#raceSummary{background:#214749;padding:12px;border-radius:12px;color:#e4ffc2}#raceSummary p{margin:6px 0}#efisiensi{scroll-margin-top:12px}#efisiensi .guide{font-size:14px;color:#365956;margin:12px 0}
+#situations button[aria-pressed=true],#deskStart{background:#144849;color:white}
+#desks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr));gap:12px}
+.desk{background:#fff;border-radius:16px;padding:14px;min-width:0}
+.desk h3{margin:3px 0}.desk p{font-size:14px;min-height:44px;margin:6px 0}
+.sheets{height:124px;position:relative;background:#eae3d7;border-radius:10px;margin:12px 0}
+.sheet{position:absolute;top:8px;width:11%;height:49px;display:grid;place-content:center;background:#fff;border-radius:3px;box-shadow:0 2px 3px #46341630;font-size:clamp(12px,3vw,17px);font-weight:bold;transition:left .38s,top .38s,background .3s}
+.sheet:before{content:"";height:4px;border-block:1px solid #b8caca;margin:0 0 2px}
+.sheet.focus{background:#ffdc88;z-index:1}
+.desk output{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+#verdict{margin-top:14px;background:#16383d;color:white;padding:16px;border-radius:14px}
+#verdict b{color:#c1f785}
+@media(prefers-reduced-motion:reduce){.sheet{transition:none}}
+</style>
 <header><strong>⌘ AlgoLab</strong><small>MCS101 / TOPICS IN PROGRAMMING</small><a href="https://github.com/baskara89" target=_blank rel=noopener>GitHub · baskara89 ↗</a></header>
 <h1>Pecah atau perkecil?</h1><p>Modul 12 · Ikuti perubahan data dan temukan alasan di balik setiap langkah.</p>
 <article><b>Mengapa belajar empat algoritma ini?</b><p>Algoritma adalah urutan langkah untuk menyelesaikan pekerjaan. Coba tanyakan, “Setelah langkah ini, apa yang masih harus saya kerjakan?”</p><p>Merge Sort mengurutkan <b>kedua bagian</b>. Tiga cara lainnya menyisakan <b>satu pekerjaan yang lebih kecil</b>. Insertion Sort menyisakan satu benda lebih sedikit untuk disisipkan, Binary Search menyisakan sekitar separuh pilihan, dan Euclid memakai sisa pembagian. Pilih satu untuk mencoba.</p></article><nav id=tabs></nav><article id=story><div id=intro></div><div class=demo><svg id=stage viewBox="0 0 500 252" aria-label="Animasi contoh sehari-hari"></svg><div><label id=progressText></label><p id=caption aria-live=polite></p><div class=controls><button id=backStory aria-label="Langkah contoh sebelumnya">◀</button><button id=runStory>▶ Putar contoh</button><button id=forwardStory aria-label="Langkah contoh berikutnya">▶</button></div></div></div><div id=notes></div></article><h2>Simulasi angka</h2><main><section><small id=count></small><small id=kind></small><h2 id=action></h2><div id=chart></div><div class=row><span id=legend></span><small id=cost></small></div>
@@ -36,6 +49,20 @@ article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}ar
 </article>
 
 
+<article id="efisiensi">
+<label>EKSPERIMEN · MEJA GURU</label>
+<h2>Kapan algoritma tidak efisien?</h2>
+<p>Bayangkan kamu membantu guru merekap 16 lembar ulangan. Nilai harus dimasukkan dari yang terendah ke tertinggi. Dua guru menerima salinan tumpukan yang sama. Siapa yang lebih sedikit bekerja?</p>
+<nav id="situations" aria-label="Kondisi lembar ulangan">
+<button id="lateSheet">Satu lembar terlambat</button><button id="reverseSheets">Tumpukan terbalik</button><button id="tidySheets">Sudah rapi</button>
+</nav>
+<p id="situationText"></p>
+<div class="controls"><button id="deskStart">▶ Mulai</button><button id="deskNext">Tahap berikutnya</button><button id="deskReset">↺ Ulang</button><button id="deskFinish">Lihat hasil</button></div>
+<p class="guide">Baca dari kiri ke kanan, lalu baris berikutnya. Lembar kuning baru diperiksa atau digabung. Posisi berubah setelah satu tahap selesai.</p>
+<div id="desks"></div>
+<div id="verdict" role="status"></div>
+<p class="guide">Lembar menggambarkan urutan nilai dalam komputer. Satu langkah berarti satu perbandingan atau satu penulisan nilai, termasuk ke daftar sementara. Kedua cara mulai dari awal. Hitungan ini tidak mengukur waktu tangan guru.</p>
+</article>
 <details><summary>Bagaimana mengenali strategi di soal lain?</summary><p>Hitung berapa submasalah yang benar-benar dikerjakan. Merge Sort mengurutkan kedua sisi dan menggabungkannya. Binary Search hanya melanjutkan satu sisi meski data juga dibagi dua.</p>Contoh lain dalam modul<ul><li>MinMaks membandingkan minimum dari dua bagian, lalu maksimum keduanya.</li><li>Closest Pair juga memeriksa pita di batas dua bagian karena pasangan terdekat bisa berada di sisi berbeda.</li><li>Convex Hull menggabungkan dua selubung cembung melalui garis singgung atas dan bawah.</li><li>Konversi desimal ke biner bisa memecah bilangan menjadi blok bit tinggi dan rendah. Panjang blok rendah perlu dijaga dengan nol di depan.</li></ul></details>
 <details><summary>Uji pemahaman · Mengapa Euclid termasuk decrease by variable size?</summary><button onclick="feedback.textContent='Coba lagi. Perhatikan sisa dari dua pembagian berturut-turut.'">Selalu dibagi dua</button> <button onclick="feedback.textContent='Tepat! 56 sisa bagi 24 = 8, lalu 24 sisa bagi 8 = 0. Ukuran berikutnya bergantung pada sisa bagi.'">Bergantung pada sisa bagi</button><p id=feedback></p></details>
 <footer>Diadaptasi dari Modul dan Materi 12 MCS101 · Universitas Esa Unggul · 2026</footer>
@@ -158,15 +185,18 @@ random.onclick=()=>{data=Array.from({length:8},(_,j)=>12+j*11+Math.floor(Math.ra
 init(0)
 function measure(values){
  const runs=[]
+ let stages,counter
  function record(name,method,fn){
   const a=values.slice(),events=[]
+  stages=[]
   let c=0,w=0
+  counter=()=>c+w
   function log(msg,idx){events.push({msg,idx,c,w,a:a.slice()})}
   function cmp(x,y){c++;log('Bandingkan '+x+' dan '+y,-1);return x-y}
   function put(j,x){a[j]=x;w++;log('Tulis '+x+' di posisi '+(j+1),j)}
   function swap(j,k){const x=a[j];put(j,a[k]);put(k,x)}
   fn(a,cmp,put,swap,(tmp,x)=>{tmp.push(x);w++;log('Simpan '+x+' di daftar sementara',-1)})
-  runs.push({name,method,events,total:c+w,c,w,sorted:a})
+  runs.push({name,method,stages,events,total:c+w,c,w,sorted:a})
  }
  record('Merge Sort','Bagi dua, urutkan, lalu gabungkan dengan bantuan daftar sementara.',(a,cmp,put,swap,save)=>{
   function merge(l,r){
@@ -176,6 +206,7 @@ function measure(values){
    let p=l,q=m,tmp=[]
    while(p<m||q<r)save(tmp,q===r||(p<m&&cmp(a[p],a[q])<=0)?a[p++]:a[q++])
    tmp.forEach((x,j)=>put(l+j,x))
+   stages.push({end:counter(),values:a.slice(),l,r,note:"Gabungkan "+(r-l)+" lembar."})
   }
   merge(0,a.length)
  })
@@ -184,6 +215,7 @@ function measure(values){
    const x=a[j];let p=j
    while(p>0&&cmp(a[p-1],x)>0){put(p,a[p-1]);p--}
    if(p!==j)put(p,x)
+   stages.push({end:counter(),values:a.slice(),l:p,r:j+1,note:p===j?x+" sudah di tempatnya.":"Sisipkan "+x+". Geser "+(j-p)+" nilai."})
   }
  })
  record('Bubble Sort','Tukar dua tetangga yang terbalik. Berhenti bila satu putaran tanpa pertukaran.',(a,cmp,put,swap)=>{
@@ -254,7 +286,62 @@ pace.onchange=()=>{if(raceTimer)runRace()}
 amount.onchange=orderType.onchange=shuffleRace.onclick=()=>prepareRace()
 finishRace.onclick=()=>{haltRace();raceTick=limit;drawRace()}
 prepareRace()
+const sheetCases=[
+ ['Guru sudah merapikan 15 lembar. Satu siswa baru menyerahkan lembar bernilai 88. Letakkan di akhir, lalu coba urutkan lagi.','Hanya nilai 92 dan 96 yang perlu bergeser agar 88 masuk. Insertion Sort mempertahankan urutan lama. Merge Sort standar tetap menyalin semua kelompok. Jika sudah yakin 15 lembar pertama rapi, cukup sisipkan lembar terakhir.'],
+ ['Saat dibagikan, nilai terendah ada di atas. Siswa mengumpulkan lembar satu per satu di atas tumpukan sehingga nilai tertinggi kini di atas.','Setiap lembar berikutnya harus masuk ke depan. Insertion Sort menggeser 1, lalu 2, hingga 15 nilai, total 120 pergeseran. Merge Sort menggabungkan kelompok tanpa menggeser seluruh bagian depan setiap kali. Kalau sudah tahu urutannya persis terbalik, membalik urutan langsung lebih praktis.'],
+ ['Guru lain sudah menyusun semua nilai dari kecil ke besar. Kamu diminta memastikan urutannya benar.','Cukup periksa 15 pasangan bertetangga. Insertion Sort tidak menulis ulang nilai apa pun. Merge Sort standar di sini tetap menyalin nilai ke daftar sementara dan kembali lagi. Versi yang mengecek batas sebelum menggabungkan bisa melewati pekerjaan itu.']
+]
+let deskMode=0,deskTick=0,deskClock=null,deskRuns=[],deskValues=[],deskLimit=0
+function pauseDesk(){clearInterval(deskClock);deskClock=null}
+function setupDesk(k){
+ pauseDesk();deskMode=k;deskTick=0
+ deskValues=[40,45,50,55,60,65,68,70,72,75,78,80,85,88,92,96]
+ if(k===0)deskValues.push(...deskValues.splice(13,1))
+ if(k===1)deskValues.reverse()
+ deskRuns=measure(deskValues).slice(0,2)
+ deskLimit=Math.max(...deskRuns.map(r=>r.total))
+ ;[lateSheet,reverseSheets,tidySheets].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)))
+ situationText.textContent=sheetCases[k][0]
+ desks.innerHTML=deskRuns.map((r,j)=>'<div class="desk"><label>'+(j?'DECREASE AND CONQUER':'DIVIDE AND CONQUER')+'</label><h3>'+r.name+'</h3><p>'+(j?'Ambil satu lembar berikutnya dan sisipkan di bagian yang sudah rapi.':'Pecah sampai satu lembar per kelompok, lalu gabungkan dari kelompok kecil ke besar.')+'</p><div class="sheets">'+deskValues.map(x=>'<span class="sheet" id="paper'+j+'x'+x+'">'+x+'</span>').join('')+'</div><output id="workCount'+j+'"></output><p id="workNote'+j+'"></p></div>').join('')
+ showDesk()
+}
+function showDesk(){
+ if(deskTick>=deskLimit)pauseDesk()
+ deskStart.textContent=deskClock?'Ⅱ Jeda':deskTick===deskLimit?'↺ Putar lagi':deskTick?'▶ Lanjut':'▶ Mulai'
+ deskNext.disabled=deskFinish.disabled=deskTick===deskLimit
+ deskRuns.forEach((r,j)=>{
+  const t=Math.min(deskTick,r.total),f=r.events[t-1],s=r.stages.filter(z=>z.end<=t).at(-1)
+  const values=s?s.values:deskValues
+  values.forEach((x,p)=>{
+   const el=byId('paper'+j+'x'+x)
+   el.style.left=(.75+12.5*(p%8))+'%'
+   el.style.top=p<8?'8px':'66px'
+   el.className='sheet'+(s&&p>=s.l&&p<s.r?' focus':'')
+  })
+  byId('workCount'+j).textContent=t+' langkah · '+(f?f.c:0)+' perbandingan + '+(f?f.w:0)+' penulisan'
+  byId('workNote'+j).textContent=t===r.total?'✓ Selesai. Semua nilai sudah urut.':s&&s.end===t?s.note:f?f.msg:'Siap mengurutkan 16 lembar.'
+ })
+ const [first,last]=deskRuns.slice().sort((a,b)=>a.total-b.total)
+ verdict.innerHTML=deskTick<first.total?'Perhatikan berapa kali masing-masing cara harus menulis ulang nilai.':deskTick<last.total?'<b>'+first.name+' selesai dalam '+first.total+' langkah.</b> '+last.name+' masih berjalan.':'<b>'+last.name+' membutuhkan '+(last.total-first.total)+' langkah lebih banyak.</b> '+sheetCases[deskMode][1]
+}
+lateSheet.onclick=()=>setupDesk(0);reverseSheets.onclick=()=>setupDesk(1);tidySheets.onclick=()=>setupDesk(2)
+deskReset.onclick=()=>setupDesk(deskMode)
+deskFinish.onclick=()=>{deskTick=deskLimit;showDesk()}
+deskNext.onclick=()=>{
+ pauseDesk()
+ deskTick=Math.min(deskLimit,...deskRuns.flatMap(r=>r.stages.map(z=>z.end)).filter(t=>t>deskTick))
+ showDesk()
+}
+deskStart.onclick=()=>{
+ if(deskClock){pauseDesk();showDesk();return}
+ stop();pauseStory();haltRace();drawRace()
+ if(deskTick===deskLimit)deskTick=0
+ deskClock=setInterval(()=>{deskTick++;showDesk()},100)
+ showDesk()
+}
+setupDesk(0)
 </script></html>
+
 
 
 
