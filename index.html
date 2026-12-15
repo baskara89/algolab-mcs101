@@ -16,44 +16,9 @@ article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}ar
 .lane output{font-size:14px;color:#476060}
 .group summary{cursor:default;font-size:14px;color:#125647;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
-#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}#tracks .lane{padding:15px;margin-top:10px}.mini{height:58px;display:flex;align-items:end;gap:3px}.mini i{flex:1;border-radius:3px 3px 0 0}#raceSummary{background:#214749;padding:12px;border-radius:12px;color:#e4ffc2}#raceSummary p{margin:6px 0}#tujuan{margin:24px 0}#tujuan summary span{display:inline-block;padding:3px 9px;border-radius:8px;background:#daf3e7;color:#15564e;margin-right:8px;font:700 14px monospace}#tujuan li{margin:9px 0}#tujuan details[open]{outline:1px solid #69a89e}#tujuan button{margin:3px 2px}.patterns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}.patterns div{background:#eef6f2;padding:14px;border-radius:12px}.patterns p{margin:5px 0}#tabs{scroll-margin-top:18px}</style>
+#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}#tracks .lane{padding:15px;margin-top:10px}.mini{height:58px;display:flex;align-items:end;gap:3px}.mini i{flex:1;border-radius:3px 3px 0 0}#raceSummary{background:#214749;padding:12px;border-radius:12px;color:#e4ffc2}#raceSummary p{margin:6px 0}</style>
 <header><strong>⌘ AlgoLab</strong><small>MCS101 / TOPICS IN PROGRAMMING</small><a href="https://github.com/baskara89" target=_blank rel=noopener>GitHub · baskara89 ↗</a></header>
 <h1>Pecah atau perkecil?</h1><p>Modul 12 · Ikuti perubahan data dan temukan alasan di balik setiap langkah.</p>
-<div id="tujuan">
-<label>MCS101 · MODUL 12</label>
-<h2>Capaian pembelajaran</h2>
-<p>Pilih tujuan untuk membuka penjelasan, contoh, dan latihan.</p>
-<details id="tujuan-1"><summary><span>1 · C1</span> Menjelaskan definisi dan langkah-langkah umum algoritma Divide and Conquer (divide, conquer, combine).</summary>
-<p><b>Divide and Conquer</b> memecah masalah menjadi beberapa bagian yang lebih kecil, menyelesaikan tiap bagian, lalu menyatukan hasilnya.</p>
-<ol><li><b>Divide (pecah).</b> Bagi nilai 8, 3, 6, 2 menjadi [8, 3] dan [6, 2].</li><li><b>Conquer (selesaikan).</b> Pecah lagi sampai tiap bagian berisi satu nilai. Saat kembali ke pasangan tadi, urutkan menjadi [3, 8] dan [2, 6].</li><li><b>Combine (gabungkan).</b> Bandingkan dua nilai terdepan dan ambil yang lebih kecil. Ulangi hingga satu daftar kosong, lalu tambahkan sisanya. Hasilnya [2, 3, 6, 8].</li></ol>
-<button onclick="lesson(0)">Coba Merge Sort ↓</button></details>
-<details id="tujuan-2"><summary><span>2 · C2</span> Menjelaskan penerapan Divide and Conquer pada persoalan pengurutan, convex hull, minimum-maksimum, dan closest pair.</summary>
-<p>Bayangkan kita membagi pekerjaan menjadi dua wilayah. Apa yang harus dilakukan saat hasil keduanya disatukan?</p>
-<ul><li><b>Pengurutan.</b> Dua kelas sudah mengurutkan nilai masing-masing. Gabungkan dua daftar itu dengan membandingkan nilai terdepan.</li>
-<li><b>Convex hull (batas luar).</b> Bayangkan karet gelang mengelilingi sekumpulan paku. Cari batas luar kelompok kiri dan kanan. Hubungkan keduanya dengan garis singgung atas dan bawah, lalu pertahankan sisi terluar.</li>
-<li><b>Minimum-maksimum.</b> Kelas A punya rentang nilai 60–90 dan kelas B 55–85. Bandingkan kedua nilai terendah dan kedua nilai tertinggi. Rentang gabungannya 55–90.</li>
-<li><b>Closest pair (pasangan terdekat).</b> Cari dua rumah terdekat di setiap sisi sungai pada peta. Periksa juga rumah di sekitar batas kedua wilayah. Dua rumah yang paling dekat bisa berada di sisi berbeda.</li></ul>
-<button onclick="lesson(0)">Lihat contoh pengurutan ↓</button></details>
-<details id="tujuan-3"><summary><span>3 · C2</span> Menjelaskan definisi dan dua tahapan algoritma Decrease and Conquer (decrease dan conquer).</summary>
-<p><b>Decrease and Conquer</b> menyisakan satu masalah yang lebih kecil untuk diselesaikan. Contohnya, kita mencari halaman 70 dalam buku 100 halaman.</p>
-<ol><li><b>Decrease (perkecil).</b> Buka halaman 50. Karena 70 lebih besar, abaikan halaman 1–50.</li><li><b>Conquer (selesaikan).</b> Cari di halaman 51–100 dengan cara yang sama sampai menemukan halaman 70.</li></ol>
-<button onclick="lesson(2)">Coba Binary Search ↓</button></details>
-<details id="tujuan-4"><summary><span>4 · C3</span> Menerapkan tiga varian Decrease and Conquer (decrease by a constant, decrease by a constant factor, decrease by a variable size) pada contoh persoalan yang sesuai.</summary>
-<p><b>Berkurang dengan jumlah tetap.</b> Sisipkan kartu satu per satu. Jika ada 5 kartu yang belum disisipkan, setelah dua langkah tersisa 3.</p>
-<button onclick="lesson(1)">Coba Insertion Sort ↓</button>
-<p><b>Berkurang dengan faktor tetap.</b> Setiap pemeriksaan membuang sekitar separuh kandidat. Coba perkirakan berapa kandidat yang tersisa dari 8 setelah dua pemeriksaan jika target belum ditemukan.</p>
-<button onclick="lesson(2)">Coba Binary Search ↓</button>
-<p><b>Berkurang dengan ukuran yang berubah.</b> Cari FPB dari 56 dan 24. Hitung sisa pembagiannya, lalu gunakan pasangan baru (24, 8). Apa yang terjadi ketika sisanya nol?</p>
-<button onclick="lesson(3)">Coba Euclid ↓</button></details>
-<details id="tujuan-5"><summary><span>5 · C4</span> Menganalisis perbedaan pola rekursi antara Divide and Conquer dan Decrease and Conquer, serta memilih strategi yang tepat untuk suatu persoalan.</summary>
-<p>Rekursi berarti mengulangi cara yang sama pada masalah yang lebih kecil. Perhatikan berapa cabang yang diteruskan dari satu masalah.</p>
-<div class="patterns"><div><b>Divide and Conquer</b><p>Merge Sort mengurutkan semua nilai.</p>8 nilai → 2 kelompok berisi 4 → 4 kelompok berisi 2 → 8 nilai tunggal. Gabungkan kembali semua cabang.</div>
-<div><b>Decrease and Conquer</b><p>Binary Search mencari satu nilai dalam daftar terurut.</p>8 kandidat → paling banyak 4 → 2 → 1. Lanjutkan hanya satu cabang jika target belum ditemukan.</div></div>
-<p><b>Latihan.</b> Kamu mencari satu nama dalam daftar siswa yang sudah urut abjad. Setelah melihat nama di tengah, kamu tahu nama yang dicari ada di sebelah kiri. Strategi mana yang sesuai?</p>
-<button onclick="choiceResult.textContent='Coba lagi. Bagian kanan sudah pasti tidak memuat nama itu. Berapa bagian yang masih perlu diperiksa?'">Divide and Conquer</button>
-<button onclick="choiceResult.textContent='Tepat. Cukup lanjutkan pencarian di kiri. Jika tugasnya mengurutkan semua nama dengan Merge Sort, kedua bagian harus diproses.'">Decrease and Conquer</button>
-<p id="choiceResult" role="status"></p><a href="#race">Bandingkan cara mengurutkan nilai ↓</a></details>
-</div>
 <article><b>Mengapa belajar empat algoritma ini?</b><p>Algoritma adalah urutan langkah untuk menyelesaikan pekerjaan. Coba tanyakan, “Setelah langkah ini, apa yang masih harus saya kerjakan?”</p><p>Merge Sort mengurutkan <b>kedua bagian</b>. Tiga cara lainnya menyisakan <b>satu pekerjaan yang lebih kecil</b>. Insertion Sort menyisakan satu benda lebih sedikit untuk disisipkan, Binary Search menyisakan sekitar separuh pilihan, dan Euclid memakai sisa pembagian. Pilih satu untuk mencoba.</p></article><nav id=tabs></nav><article id=story><div id=intro></div><div class=demo><svg id=stage viewBox="0 0 500 252" aria-label="Animasi contoh sehari-hari"></svg><div><label id=progressText></label><p id=caption aria-live=polite></p><div class=controls><button id=backStory aria-label="Langkah contoh sebelumnya">◀</button><button id=runStory>▶ Putar contoh</button><button id=forwardStory aria-label="Langkah contoh berikutnya">▶</button></div></div></div><div id=notes></div></article><h2>Simulasi angka</h2><main><section><small id=count></small><small id=kind></small><h2 id=action></h2><div id=chart></div><div class=row><span id=legend></span><small id=cost></small></div>
 <input type=range min=0 id=seek aria-label="Langkah animasi"><div class=controls><button id=reset aria-label="Ulang dari awal">↺</button><button id=prev aria-label=Sebelumnya>◀</button><button id=play>▶ Putar</button><button id=next aria-label=Berikutnya>▶</button><select id=speed aria-label=Kecepatan><option value=4400>0.5×</option><option value=2200 selected>1×</option><option value=1100>2×</option></select></div></section>
 <aside aria-live=polite><label>WHY / MENGAPA?</label><h2 id=title></h2><p id=reason></p><hr><p id=caseText></p><button id=random>⤨ Contoh lain</button></aside></main><article id="race">
@@ -141,7 +106,6 @@ if(forwardStory.disabled){pauseStory();runStory.textContent='↺ Putar ulang'}
 backStory.onclick=()=>{pauseStory();step--;paint()}
 forwardStory.onclick=()=>{pauseStory();step++;paint()}
 runStory.onclick=()=>{if(clockId)return pauseStory();stop();if(forwardStory.disabled)step=0;paint();runStory.textContent='Ⅱ Jeda';clockId=setInterval(()=>{step++;paint()},3500)}
-function lesson(k){haltRace();drawRace();init(k);tabs.scrollIntoView({block:"start"})}
 function init(k){
 scene(k)
 stop();mode=k;frames=[];i=0;chart.replaceChildren()
@@ -291,8 +255,6 @@ amount.onchange=orderType.onchange=shuffleRace.onclick=()=>prepareRace()
 finishRace.onclick=()=>{haltRace();raceTick=limit;drawRace()}
 prepareRace()
 </script></html>
-
-
 
 
 
