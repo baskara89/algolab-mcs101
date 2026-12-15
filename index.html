@@ -16,25 +16,25 @@ article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}ar
 .lane output{font-size:14px;color:#476060}
 .group summary{cursor:default;font-size:14px;color:#125647;margin-top:6px}
 @media(prefers-reduced-motion:reduce){.track i{transition:none}}
-</style>
+#tracks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}#tracks .lane{padding:15px;margin-top:10px}.mini{height:58px;display:flex;align-items:end;gap:3px}.mini i{flex:1;border-radius:3px 3px 0 0}#raceSummary{background:#214749;padding:12px;border-radius:12px;color:#e4ffc2}#raceSummary p{margin:6px 0}</style>
 <header><strong>⌘ AlgoLab</strong><small>MCS101 / TOPICS IN PROGRAMMING</small><a href="https://github.com/baskara89" target=_blank rel=noopener>GitHub · baskara89 ↗</a></header>
 <h1>Pecah atau perkecil?</h1><p>Modul 12 · Ikuti perubahan data dan temukan alasan di balik setiap langkah.</p>
 <article><b>Mengapa belajar empat algoritma ini?</b><p>Algoritma adalah urutan langkah untuk menyelesaikan pekerjaan. Coba tanyakan, “Setelah langkah ini, apa yang masih harus saya kerjakan?”</p><p>Merge Sort mengurutkan <b>kedua bagian</b>. Tiga cara lainnya menyisakan <b>satu pekerjaan yang lebih kecil</b>. Insertion Sort menyisakan satu benda lebih sedikit untuk disisipkan, Binary Search menyisakan sekitar separuh pilihan, dan Euclid memakai sisa pembagian. Pilih satu untuk mencoba.</p></article><nav id=tabs></nav><article id=story><div id=intro></div><div class=demo><svg id=stage viewBox="0 0 500 252" aria-label="Animasi contoh sehari-hari"></svg><div><label id=progressText></label><p id=caption aria-live=polite></p><div class=controls><button id=backStory aria-label="Langkah contoh sebelumnya">◀</button><button id=runStory>▶ Putar contoh</button><button id=forwardStory aria-label="Langkah contoh berikutnya">▶</button></div></div></div><div id=notes></div></article><h2>Simulasi angka</h2><main><section><small id=count></small><small id=kind></small><h2 id=action></h2><div id=chart></div><div class=row><span id=legend></span><small id=cost></small></div>
 <input type=range min=0 id=seek aria-label="Langkah animasi"><div class=controls><button id=reset aria-label="Ulang dari awal">↺</button><button id=prev aria-label=Sebelumnya>◀</button><button id=play>▶ Putar</button><button id=next aria-label=Berikutnya>▶</button><select id=speed aria-label=Kecepatan><option value=4400>0.5×</option><option value=2200 selected>1×</option><option value=1100>2×</option></select></div></section>
 <aside aria-live=polite><label>WHY / MENGAPA?</label><h2 id=title></h2><p id=reason></p><hr><p id=caseText></p><button id=random>⤨ Contoh lain</button></aside></main><article id="race">
-<label>LAB PERBANDINGAN</label><h2>Berapa langkah sampai selesai?</h2>
-<p>Tekan Mulai untuk menjalankan semua jalur bersamaan. Setiap detik simulasi ada 10 langkah. Waktu ini untuk animasi, bukan pengukuran kecepatan komputer.</p>
-<div class="controls">
-<select id="amount" aria-label="Jumlah data"><option>8</option><option selected>16</option><option>32</option></select> angka
+<label>SATU KASUS · EMPAT CARA</label><h2>Siapa paling cepat mengurutkan nilai?</h2>
+<p>Seorang guru ingin melihat nilai ujian dari yang terkecil sampai terbesar. Empat algoritma mendapat salinan daftar yang persis sama. Coba tebak siapa yang selesai dulu.</p>
+<div class="controls"><select id="amount" aria-label="Jumlah siswa"><option value="8">8 siswa</option><option value="16" selected>16 siswa</option><option value="32">32 siswa</option></select>
 <select id="orderType" aria-label="Urutan awal"><option>Acak</option><option>Terurut</option><option>Terbalik</option></select>
-<button id="shuffleRace">Acak ulang</button>
-<select id="pair" aria-label="Pasangan untuk FPB"><option>56 dan 24</option><option>48 dan 18</option><option>89 dan 55</option><option>90 dan 3</option></select>
-</div>
+<button id="shuffleRace">Acak ulang</button></div>
 <p id="raceData"></p>
-<div class="controls"><button id="racePlay">▶ Mulai</button><button id="oneStep">+1 langkah</button><button id="raceReset">↺ Ulang</button><select id="pace" aria-label="Kecepatan pemutaran"><option value="400">0,25×</option><option value="100" selected>1×</option><option value="25">4×</option><option value="10">10×</option></select><b id="raceTime"></b></div>
-<div id="tracks"></div>
-<p>Bandingkan hanya dua jalur dalam satu kelompok. Panjang lintasan mengikuti jumlah langkah masing-masing. Di sini kita menghitung operasi utama, sedangkan simulasi di atas menampilkan tahapan belajar.</p>
+<div class="controls"><button id="racePlay">▶ Mulai</button><button id="oneStep">+1 langkah</button><button id="raceReset">↺ Ulang</button><button id="finishRace">Lihat hasil</button><select id="pace" aria-label="Kecepatan pemutaran"><option value="400">0,25×</option><option value="100">1×</option><option value="25" selected>4×</option><option value="10">10×</option></select><b id="raceTime"></b></div>
+<p>1 langkah = membandingkan dua nilai atau menulis satu nilai ke daftar utama maupun sementara. Menukar dua nilai perlu dua penulisan. Simulasi memakai 10 langkah per detik pada 1×. Kecepatan putar hanya mengubah lama menonton.</p>
+<div id="raceSummary" role="status"></div><div id="tracks"></div>
+<p>Waktu simulasi memberi bobot sama pada tiap langkah. Waktu komputer sebenarnya bisa berbeda. Pembuatan salinan awal, penyimpanan variabel tunggal dan pengaturan perulangan tidak dihitung.</p>
+<p>Binary Search mencari nilai dan Euclid mencari FPB. Keduanya tetap bisa dicoba di atas. Untuk lomba ini, Bubble Sort dan Selection Sort ikut karena keduanya juga bisa mengurutkan nilai.</p>
 </article>
+
 
 <details><summary>Bagaimana mengenali strategi di soal lain?</summary><p>Hitung berapa submasalah yang benar-benar dikerjakan. Merge Sort mengurutkan kedua sisi dan menggabungkannya. Binary Search hanya melanjutkan satu sisi meski data juga dibagi dua.</p>Contoh lain dalam modul<ul><li>MinMaks membandingkan minimum dari dua bagian, lalu maksimum keduanya.</li><li>Closest Pair juga memeriksa pita di batas dua bagian karena pasangan terdekat bisa berada di sisi berbeda.</li><li>Convex Hull menggabungkan dua selubung cembung melalui garis singgung atas dan bawah.</li><li>Konversi desimal ke biner bisa memecah bilangan menjadi blok bit tinggi dan rendah. Panjang blok rendah perlu dijaga dengan nol di depan.</li></ul></details>
 <details><summary>Uji pemahaman · Mengapa Euclid termasuk decrease by variable size?</summary><button onclick="feedback.textContent='Coba lagi. Perhatikan sisa dari dua pembagian berturut-turut.'">Selalu dibagi dua</button> <button onclick="feedback.textContent='Tepat! 56 sisa bagi 24 = 8, lalu 24 sisa bagi 8 = 0. Ukuran berikutnya bergantung pada sisa bagi.'">Bergantung pada sisa bagi</button><p id=feedback></p></details>
@@ -156,71 +156,71 @@ play.onclick=()=>timer?stop():start();speed.onchange=()=>{if(timer){stop();start
 seek.oninput=()=>{stop();go(seek.value)};reset.onclick=()=>{stop();go(0)};next.onclick=()=>{stop();go(i+1)};prev.onclick=()=>{stop();go(i-1)}
 random.onclick=()=>{data=Array.from({length:8},(_,j)=>12+j*11+Math.floor(Math.random()*10)).sort(()=>Math.random()-.5);ab=[60+6*Math.floor(Math.random()*7),12+6*Math.floor(Math.random()*7)];init(mode)}
 init(0)
-function measure(values,a,b){
- const logs=Array.from({length:6},()=>[])
- function divide(arr){
-  if(arr.length<2)return arr
-  const half=arr.length>>1,L=divide(arr.slice(0,half)),R=divide(arr.slice(half)),out=[]
-  while(L.length&&R.length){
-   logs[0].push('Bandingkan '+L[0]+' dan '+R[0])
-   out.push(L[0]<=R[0]?L.shift():R.shift())
+function measure(values){
+ const runs=[]
+ function record(name,method,fn){
+  const a=values.slice(),events=[]
+  let c=0,w=0
+  function log(msg,idx){events.push({msg,idx,c,w,a:a.slice()})}
+  function cmp(x,y){c++;log('Bandingkan '+x+' dan '+y,-1);return x-y}
+  function put(j,x){a[j]=x;w++;log('Tulis '+x+' di posisi '+(j+1),j)}
+  function swap(j,k){const x=a[j];put(j,a[k]);put(k,x)}
+  fn(a,cmp,put,swap,(tmp,x)=>{tmp.push(x);w++;log('Simpan '+x+' di daftar sementara',-1)})
+  runs.push({name,method,events,total:c+w,c,w,sorted:a})
+ }
+ record('Merge Sort','Bagi dua, urutkan, lalu gabungkan dengan bantuan daftar sementara.',(a,cmp,put,swap,save)=>{
+  function merge(l,r){
+   if(r-l<2)return
+   const m=(l+r)>>1
+   merge(l,m);merge(m,r)
+   let p=l,q=m,tmp=[]
+   while(p<m||q<r)save(tmp,q===r||(p<m&&cmp(a[p],a[q])<=0)?a[p++]:a[q++])
+   tmp.forEach((x,j)=>put(l+j,x))
   }
-  return out.concat(L,R)
- }
- const sorted=divide(values.slice()),ins=values.slice()
- for(let j=1;j<ins.length;j++){
-  let x=ins[j],p=j
-  while(p>0){
-   logs[1].push('Bandingkan '+ins[p-1]+' dan '+x)
-   if(ins[p-1]<=x)break
-   ins[p]=ins[p-1];p--
+  merge(0,a.length)
+ })
+ record('Insertion Sort','Sisipkan tiap nilai ke bagian yang sudah urut. Jika posisinya benar, tidak perlu digeser.',(a,cmp,put)=>{
+  for(let j=1;j<a.length;j++){
+   const x=a[j];let p=j
+   while(p>0&&cmp(a[p-1],x)>0){put(p,a[p-1]);p--}
+   if(p!==j)put(p,x)
   }
-  ins[p]=x
- }
- const target=sorted.at(-1)
- let lo=0,hi=sorted.length-1
- while(lo<=hi){
-  const mid=(lo+hi)>>1
-  logs[2].push('Periksa posisi '+(mid+1)+' → '+sorted[mid])
-  if(sorted[mid]===target)break
-  if(sorted[mid]<target)lo=mid+1
-  else hi=mid-1
- }
- for(let j=0;j<sorted.length;j++){
-  logs[3].push('Periksa posisi '+(j+1)+' → '+sorted[j])
-  if(sorted[j]===target)break
- }
- let x=a,y=b
- while(y){logs[4].push(x+' dibagi '+y+' bersisa '+x%y);[x,y]=[y,x%y]}
- while(a!==b){
-  if(a<b)[a,b]=[b,a]
-  logs[5].push(a+' − '+b+' = '+(a-b));a-=b
- }
- return {logs,sorted,ins,target,gcd:x,other:a}
+ })
+ record('Bubble Sort','Tukar dua tetangga yang terbalik. Berhenti bila satu putaran tanpa pertukaran.',(a,cmp,put,swap)=>{
+  for(let end=a.length-1;end>0;end--){
+   let changed=false
+   for(let j=0;j<end;j++)if(cmp(a[j],a[j+1])>0){swap(j,j+1);changed=true}
+   if(!changed)break
+  }
+ })
+ record('Selection Sort','Cari nilai terkecil yang tersisa, lalu tempatkan di depan bagian yang belum urut.',(a,cmp,put,swap)=>{
+  for(let j=0;j<a.length-1;j++){
+   let p=j
+   for(let t=j+1;t<a.length;t++)if(cmp(a[t],a[p])<0)p=t
+   if(p!==j)swap(j,p)
+  }
+ })
+ const expected=values.slice().sort((a,b)=>a-b)
+ if(runs.some(r=>r.sorted.join()!==expected.join()))throw Error('Urutan hasil berbeda')
+ return runs
 }
 const byId=id=>document.getElementById(id)
-const racers=['Merge Sort','Insertion Sort','Binary Search','Pencarian satu per satu','Euclid (sisa bagi)','Pengurangan berulang']
 let dataset=[],raceTick=0,raceTimer=null,report,limit
 function haltRace(){clearInterval(raceTimer);raceTimer=null}
 function prepareRace(newList=true){
  haltRace()
  if(newList){
-  dataset=Array.from({length:+amount.value},(_,j)=>j+1)
+  const n=+amount.value
+  dataset=Array.from({length:n},(_,j)=>Math.round(38+60*j/(n-1)))
   if(orderType.selectedIndex===2)dataset.reverse()
-  if(!orderType.selectedIndex)for(let j=dataset.length-1;j>0;j--){
+  if(!orderType.selectedIndex)for(let j=n-1;j>0;j--){
    const p=Math.floor(Math.random()*(j+1));[dataset[p],dataset[j]]=[dataset[j],dataset[p]]
   }
  }
  shuffleRace.disabled=orderType.selectedIndex!==0
- const [a,b]=pair.value.split(' dan ').map(Number)
- report=measure(dataset,a,b)
- limit=Math.max(...report.logs.map(t=>t.length))
- raceData.textContent='Urutan awal • '+dataset.join(' · ')
- const headers=[
- ['01  Urutkan '+dataset.length+' angka','Kedua cara menerima angka yang sama. Satu langkah berarti membandingkan dua nilai. Pemindahan angka tidak dihitung.'],
- ['02  Cari angka '+report.target,'Daftar sudah urut dari 1 sampai '+report.target+'. Target ada di akhir. Satu langkah berarti memeriksa satu posisi. Waktu mengurutkan tidak dihitung.'],
- ['03  Cari FPB dari '+a+' dan '+b,'Satu langkah berarti satu operasi sisa bagi atau satu pengurangan. Biaya kedua operasi di komputer bisa berbeda.']]
- tracks.innerHTML=headers.map(([heading,info],g)=>'<div class="group"><b>'+heading+'</b><p>'+info+'</p>'+[2*g,2*g+1].map(j=>'<div class="lane"><div class="row"><b>'+racers[j]+'</b><span id="num'+j+'"></span></div><div class="track"><i id="fill'+j+'"></i></div><output id="op'+j+'"></output></div>').join('')+'<div role="status" id="result'+g+'"></div></div>').join('')
+ report=measure(dataset);limit=Math.max(...report.map(r=>r.total))
+ raceData.textContent='Nilai awal • '+dataset.join(' · ')
+ tracks.innerHTML=report.map((r,j)=>'<div class="group lane"><div class="row"><b>'+r.name+'</b><b id="num'+j+'"></b></div><p>'+r.method+'</p><div class="mini" id="mini'+j+'"></div><div class="track"><i id="fill'+j+'"></i></div><output id="op'+j+'"></output></div>').join('')
  raceTick=0;drawRace()
 }
 function drawRace(){
@@ -228,18 +228,18 @@ function drawRace(){
  if(raceTick===limit)haltRace()
  raceTime.textContent='Simulasi '+secs(raceTick)
  racePlay.textContent=raceTimer?'Ⅱ Jeda':raceTick===limit?'↺ Putar lagi':raceTick?'▶ Lanjut':'▶ Mulai'
- oneStep.disabled=raceTick===limit
- report.logs.forEach((list,j)=>{
-  let total=list.length,t=Math.min(raceTick,total),done=t===total
+ oneStep.disabled=finishRace.disabled=raceTick===limit
+ const best=Math.min(...report.map(r=>r.total))
+ report.forEach(({total,events},j)=>{
+  const t=Math.min(raceTick,total),done=t===total,f=events[t-1]||{c:0,w:0,msg:'Siap',a:dataset,idx:-1}
   byId('fill'+j).style.width=100*t/total+'%'
-  byId('num'+j).textContent=t+' / '+total+' langkah · '+secs(t)
-  byId('op'+j).textContent=(done?'✓ Selesai · ':'')+(list[t-1]||'Siap')
+  byId('num'+j).textContent=(done?(total===best?'★ Tercepat · ':'✓ Selesai · '):'')+t+' / '+total+' langkah · '+secs(t)
+  byId('op'+j).textContent=f.c+' perbandingan + '+f.w+' penulisan · '+(done?'Nilai sudah urut':f.msg)
+  byId('mini'+j).innerHTML=f.a.map((x,k)=>'<i style="height:'+x+'%;background:'+(done?'#178679':k===f.idx?'#e88c28':'#6575aa')+'"></i>').join('')
  })
- for(let g=0;g<3;g++){
-  const j=g*2,l=report.logs[j].length,r=report.logs[j+1].length
-  const conclusion=['Urut dari 1 sampai '+dataset.length+'. ','Ditemukan di posisi '+dataset.length+'. ','FPB = '+report.gcd+'. '][g]
-  byId('result'+g).textContent=raceTick<Math.max(l,r)?'':conclusion+(l===r?'Jumlah langkah sama.':racers[l<r?j:j+1]+' memakai '+Math.abs(l-r)+' langkah lebih sedikit pada contoh ini.')
- }
+ const winners=report.filter(r=>r.total===best)
+ const ranking=report.slice().sort((a,b)=>a.total-b.total)
+ raceSummary.innerHTML=raceTick<best?'Semua mulai bersama. Batang jingga menunjukkan nilai yang baru ditulis.':('<b>'+(winners.length>1?'Seri • ':'Tercepat • ')+winners.map(r=>r.name).join(' dan ')+' dalam '+best+' langkah ('+secs(best)+')</b>')+(raceTick===limit?'<p>'+ranking.map(r=>r.name+' '+r.total).join(' · ')+' langkah.</p><p>'+winners.map(r=>r.name+' melakukan '+r.c+' perbandingan dan '+r.w+' penulisan.').join(' ')+' Coba ganti urutan awal dan lihat apakah pemenangnya berubah.</p>Hasil keempat cara sama • '+report[0].sorted.join(' · '):' · Jalur lain masih berjalan.')
 }
 function runRace(){
  stop();pauseStory();haltRace()
@@ -252,9 +252,10 @@ oneStep.onclick=()=>{haltRace();raceTick=Math.min(limit,raceTick+1);drawRace()}
 raceReset.onclick=()=>prepareRace(false)
 pace.onchange=()=>{if(raceTimer)runRace()}
 amount.onchange=orderType.onchange=shuffleRace.onclick=()=>prepareRace()
-pair.onchange=()=>prepareRace(false)
+finishRace.onclick=()=>{haltRace();raceTick=limit;drawRace()}
 prepareRace()
 </script></html>
+
 
 
 
