@@ -1,12 +1,41 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AlgoLab • MCS101</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:0 4%;background:#f6f7f2;color:#132d32;font:16px/1.55 system-ui}header,nav,.controls,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd6cf;justify-content:space-between}a{color:inherit}strong{font-size:21px}small,label{font:bold 12px monospace;letter-spacing:1px}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.05em;line-height:1.08;margin:32px 0 14px}p{margin:8px 0 20px}button,select{border:1px solid #ccd6cf;padding:11px 16px;font:600 14px system-ui;border-radius:12px;background:white;color:inherit;cursor:pointer}button:hover,.active{background:#17383d;color:white}button:disabled{opacity:.4}main{display:grid;grid-template-columns:2fr 1fr;margin:20px 0;background:white;border-radius:24px;overflow:hidden;border:1px solid #dde2da}section,aside{padding:clamp(16px,3vw,32px);min-width:0}section{background:radial-gradient(#315055 1px,transparent 1px) 0 0/18px 18px,#102e34;color:white}section small{color:#bcf887}h2{line-height:1.25;margin:12px 0;font-size:24px}#chart{height:228px;position:relative;margin:20px 0}.bar{position:absolute;bottom:0;border-radius:8px;background:#76dacf;color:#102e34;font-weight:bold;text-align:center;padding-top:6px;transition:all .45s;font-size:clamp(12px,2vw,18px)}.hot,#play{background:#c1f785;color:#102e34}.dim{opacity:.24}.controls>*{color:#143239;padding:10px 13px}input{width:100%;accent-color:#bef27c;margin:16px 0}aside label{color:#17685d}#reason{min-height:128px}details{background:white;padding:18px;border-radius:14px;margin:12px 0}summary{font-weight:bold;cursor:pointer}footer{padding:24px 0;font-size:13px}#count{float:right}.row{justify-content:space-between} @media(max-width:760px){main{display:block}#chart{height:190px}#reason{min-height:0}nav button{flex:1;padding:10px 8px;white-space:nowrap}header small{display:none}}
-article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}article p:last-child{margin-bottom:0}article a{font-size:14px}nav{margin-top:20px}.demo{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:18px;margin:18px 0;background:#fff;padding:14px;border-radius:16px}#stage{width:100%;text-anchor:middle;font-weight:700;background:#f4f8f5;border-radius:12px}.piece{transition:transform .65s ease,opacity .4s}#runStory{background:#164641;color:white}#caption{min-height:76px;font-weight:600}@media(max-width:800px){.demo{grid-template-columns:1fr;padding:8px}#story{padding:12px}.demo button{padding:10px}.demo .controls{gap:5px}}@media(prefers-reduced-motion:reduce){.piece,.bar{transition:none}}</style>
+article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}article p:last-child{margin-bottom:0}article a{font-size:14px}nav{margin-top:20px}.demo{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:18px;margin:18px 0;background:#fff;padding:14px;border-radius:16px}#stage{width:100%;text-anchor:middle;font-weight:700;background:#f4f8f5;border-radius:12px}.piece{transition:transform .65s ease,opacity .4s}#runStory{background:#164641;color:white}#caption{min-height:76px;font-weight:600}@media(max-width:800px){.demo{grid-template-columns:1fr;padding:8px}#story{padding:12px}.demo button{padding:10px}.demo .controls{gap:5px}}@media(prefers-reduced-motion:reduce){.piece,.bar{transition:none}}#race{background:#102e34;color:white;padding:clamp(14px,3vw,30px)}
+#race .controls>*{padding:9px 11px}
+#racePlay{background:#c1f785}
+#raceTime{color:#c1f785;font-variant-numeric:tabular-nums}
+#raceData{font-size:14px;overflow-wrap:anywhere}
+.group{background:#f9fcf9;color:#15383a;padding:16px;border-radius:16px;margin-top:16px}
+.group p{margin:4px 0 10px;font-size:14px}
+.track{height:14px;background:#dfe9e6;border-radius:10px;margin:6px 0;overflow:hidden}
+.track i{display:block;height:100%;background:#108579;transition:width .09s linear}
+.lane+.lane i{background:#6058b2}
+.lane{padding:6px 0;font-variant-numeric:tabular-nums}
+.lane .row{gap:4px;font-size:15px}
+.lane output{font-size:14px;color:#476060}
+.group summary{cursor:default;font-size:14px;color:#125647;margin-top:6px}
+@media(prefers-reduced-motion:reduce){.track i{transition:none}}
+</style>
 <header><strong>⌘ AlgoLab</strong><small>MCS101 / TOPICS IN PROGRAMMING</small><a href="https://github.com/baskara89" target=_blank rel=noopener>GitHub · baskara89 ↗</a></header>
 <h1>Pecah atau perkecil?</h1><p>Modul 12 · Ikuti perubahan data dan temukan alasan di balik setiap langkah.</p>
 <article><b>Mengapa belajar empat algoritma ini?</b><p>Algoritma adalah urutan langkah untuk menyelesaikan pekerjaan. Coba tanyakan, “Setelah langkah ini, apa yang masih harus saya kerjakan?”</p><p>Merge Sort mengurutkan <b>kedua bagian</b>. Tiga cara lainnya menyisakan <b>satu pekerjaan yang lebih kecil</b>. Insertion Sort menyisakan satu benda lebih sedikit untuk disisipkan, Binary Search menyisakan sekitar separuh pilihan, dan Euclid memakai sisa pembagian. Pilih satu untuk mencoba.</p></article><nav id=tabs></nav><article id=story><div id=intro></div><div class=demo><svg id=stage viewBox="0 0 500 252" aria-label="Animasi contoh sehari-hari"></svg><div><label id=progressText></label><p id=caption aria-live=polite></p><div class=controls><button id=backStory aria-label="Langkah contoh sebelumnya">◀</button><button id=runStory>▶ Putar contoh</button><button id=forwardStory aria-label="Langkah contoh berikutnya">▶</button></div></div></div><div id=notes></div></article><h2>Simulasi angka</h2><main><section><small id=count></small><small id=kind></small><h2 id=action></h2><div id=chart></div><div class=row><span id=legend></span><small id=cost></small></div>
 <input type=range min=0 id=seek aria-label="Langkah animasi"><div class=controls><button id=reset aria-label="Ulang dari awal">↺</button><button id=prev aria-label=Sebelumnya>◀</button><button id=play>▶ Putar</button><button id=next aria-label=Berikutnya>▶</button><select id=speed aria-label=Kecepatan><option value=4400>0.5×</option><option value=2200 selected>1×</option><option value=1100>2×</option></select></div></section>
-<aside aria-live=polite><label>WHY / MENGAPA?</label><h2 id=title></h2><p id=reason></p><hr><p id=caseText></p><button id=random>⤨ Contoh lain</button></aside></main>
+<aside aria-live=polite><label>WHY / MENGAPA?</label><h2 id=title></h2><p id=reason></p><hr><p id=caseText></p><button id=random>⤨ Contoh lain</button></aside></main><article id="race">
+<label>LAB PERBANDINGAN</label><h2>Berapa langkah sampai selesai?</h2>
+<p>Tekan Mulai untuk menjalankan semua jalur bersamaan. Setiap detik simulasi ada 10 langkah. Waktu ini untuk animasi, bukan pengukuran kecepatan komputer.</p>
+<div class="controls">
+<select id="amount" aria-label="Jumlah data"><option>8</option><option selected>16</option><option>32</option></select> angka
+<select id="orderType" aria-label="Urutan awal"><option>Acak</option><option>Terurut</option><option>Terbalik</option></select>
+<button id="shuffleRace">Acak ulang</button>
+<select id="pair" aria-label="Pasangan untuk FPB"><option>56 dan 24</option><option>48 dan 18</option><option>89 dan 55</option><option>90 dan 3</option></select>
+</div>
+<p id="raceData"></p>
+<div class="controls"><button id="racePlay">▶ Mulai</button><button id="oneStep">+1 langkah</button><button id="raceReset">↺ Ulang</button><select id="pace" aria-label="Kecepatan pemutaran"><option value="400">0,25×</option><option value="100" selected>1×</option><option value="25">4×</option><option value="10">10×</option></select><b id="raceTime"></b></div>
+<div id="tracks"></div>
+<p>Bandingkan hanya dua jalur dalam satu kelompok. Panjang lintasan mengikuti jumlah langkah masing-masing. Di sini kita menghitung operasi utama, sedangkan simulasi di atas menampilkan tahapan belajar.</p>
+</article>
+
 <details><summary>Bagaimana mengenali strategi di soal lain?</summary><p>Hitung berapa submasalah yang benar-benar dikerjakan. Merge Sort mengurutkan kedua sisi dan menggabungkannya. Binary Search hanya melanjutkan satu sisi meski data juga dibagi dua.</p>Contoh lain dalam modul<ul><li>MinMaks membandingkan minimum dari dua bagian, lalu maksimum keduanya.</li><li>Closest Pair juga memeriksa pita di batas dua bagian karena pasangan terdekat bisa berada di sisi berbeda.</li><li>Convex Hull menggabungkan dua selubung cembung melalui garis singgung atas dan bawah.</li><li>Konversi desimal ke biner bisa memecah bilangan menjadi blok bit tinggi dan rendah. Panjang blok rendah perlu dijaga dengan nol di depan.</li></ul></details>
 <details><summary>Uji pemahaman · Mengapa Euclid termasuk decrease by variable size?</summary><button onclick="feedback.textContent='Coba lagi. Perhatikan sisa dari dua pembagian berturut-turut.'">Selalu dibagi dua</button> <button onclick="feedback.textContent='Tepat! 56 sisa bagi 24 = 8, lalu 24 sisa bagi 8 = 0. Ukuran berikutnya bergantung pada sisa bagi.'">Bergantung pada sisa bagi</button><p id=feedback></p></details>
 <footer>Diadaptasi dari Modul dan Materi 12 MCS101 · Universitas Esa Unggul · 2026</footer>
@@ -127,6 +156,105 @@ play.onclick=()=>timer?stop():start();speed.onchange=()=>{if(timer){stop();start
 seek.oninput=()=>{stop();go(seek.value)};reset.onclick=()=>{stop();go(0)};next.onclick=()=>{stop();go(i+1)};prev.onclick=()=>{stop();go(i-1)}
 random.onclick=()=>{data=Array.from({length:8},(_,j)=>12+j*11+Math.floor(Math.random()*10)).sort(()=>Math.random()-.5);ab=[60+6*Math.floor(Math.random()*7),12+6*Math.floor(Math.random()*7)];init(mode)}
 init(0)
+function measure(values,a,b){
+ const logs=Array.from({length:6},()=>[])
+ function divide(arr){
+  if(arr.length<2)return arr
+  const half=arr.length>>1,L=divide(arr.slice(0,half)),R=divide(arr.slice(half)),out=[]
+  while(L.length&&R.length){
+   logs[0].push('Bandingkan '+L[0]+' dan '+R[0])
+   out.push(L[0]<=R[0]?L.shift():R.shift())
+  }
+  return out.concat(L,R)
+ }
+ const sorted=divide(values.slice()),ins=values.slice()
+ for(let j=1;j<ins.length;j++){
+  let x=ins[j],p=j
+  while(p>0){
+   logs[1].push('Bandingkan '+ins[p-1]+' dan '+x)
+   if(ins[p-1]<=x)break
+   ins[p]=ins[p-1];p--
+  }
+  ins[p]=x
+ }
+ const target=sorted.at(-1)
+ let lo=0,hi=sorted.length-1
+ while(lo<=hi){
+  const mid=(lo+hi)>>1
+  logs[2].push('Periksa posisi '+(mid+1)+' → '+sorted[mid])
+  if(sorted[mid]===target)break
+  if(sorted[mid]<target)lo=mid+1
+  else hi=mid-1
+ }
+ for(let j=0;j<sorted.length;j++){
+  logs[3].push('Periksa posisi '+(j+1)+' → '+sorted[j])
+  if(sorted[j]===target)break
+ }
+ let x=a,y=b
+ while(y){logs[4].push(x+' dibagi '+y+' bersisa '+x%y);[x,y]=[y,x%y]}
+ while(a!==b){
+  if(a<b)[a,b]=[b,a]
+  logs[5].push(a+' − '+b+' = '+(a-b));a-=b
+ }
+ return {logs,sorted,ins,target,gcd:x,other:a}
+}
+const byId=id=>document.getElementById(id)
+const racers=['Merge Sort','Insertion Sort','Binary Search','Pencarian satu per satu','Euclid (sisa bagi)','Pengurangan berulang']
+let dataset=[],raceTick=0,raceTimer=null,report,limit
+function haltRace(){clearInterval(raceTimer);raceTimer=null}
+function prepareRace(newList=true){
+ haltRace()
+ if(newList){
+  dataset=Array.from({length:+amount.value},(_,j)=>j+1)
+  if(orderType.selectedIndex===2)dataset.reverse()
+  if(!orderType.selectedIndex)for(let j=dataset.length-1;j>0;j--){
+   const p=Math.floor(Math.random()*(j+1));[dataset[p],dataset[j]]=[dataset[j],dataset[p]]
+  }
+ }
+ shuffleRace.disabled=orderType.selectedIndex!==0
+ const [a,b]=pair.value.split(' dan ').map(Number)
+ report=measure(dataset,a,b)
+ limit=Math.max(...report.logs.map(t=>t.length))
+ raceData.textContent='Urutan awal • '+dataset.join(' · ')
+ const headers=[
+ ['01  Urutkan '+dataset.length+' angka','Kedua cara menerima angka yang sama. Satu langkah berarti membandingkan dua nilai. Pemindahan angka tidak dihitung.'],
+ ['02  Cari angka '+report.target,'Daftar sudah urut dari 1 sampai '+report.target+'. Target ada di akhir. Satu langkah berarti memeriksa satu posisi. Waktu mengurutkan tidak dihitung.'],
+ ['03  Cari FPB dari '+a+' dan '+b,'Satu langkah berarti satu operasi sisa bagi atau satu pengurangan. Biaya kedua operasi di komputer bisa berbeda.']]
+ tracks.innerHTML=headers.map(([heading,info],g)=>'<div class="group"><b>'+heading+'</b><p>'+info+'</p>'+[2*g,2*g+1].map(j=>'<div class="lane"><div class="row"><b>'+racers[j]+'</b><span id="num'+j+'"></span></div><div class="track"><i id="fill'+j+'"></i></div><output id="op'+j+'"></output></div>').join('')+'<div role="status" id="result'+g+'"></div></div>').join('')
+ raceTick=0;drawRace()
+}
+function drawRace(){
+ const secs=n=>(n/10).toFixed(1).replace('.',',')+' dtk'
+ if(raceTick===limit)haltRace()
+ raceTime.textContent='Simulasi '+secs(raceTick)
+ racePlay.textContent=raceTimer?'Ⅱ Jeda':raceTick===limit?'↺ Putar lagi':raceTick?'▶ Lanjut':'▶ Mulai'
+ oneStep.disabled=raceTick===limit
+ report.logs.forEach((list,j)=>{
+  let total=list.length,t=Math.min(raceTick,total),done=t===total
+  byId('fill'+j).style.width=100*t/total+'%'
+  byId('num'+j).textContent=t+' / '+total+' langkah · '+secs(t)
+  byId('op'+j).textContent=(done?'✓ Selesai · ':'')+(list[t-1]||'Siap')
+ })
+ for(let g=0;g<3;g++){
+  const j=g*2,l=report.logs[j].length,r=report.logs[j+1].length
+  const conclusion=['Urut dari 1 sampai '+dataset.length+'. ','Ditemukan di posisi '+dataset.length+'. ','FPB = '+report.gcd+'. '][g]
+  byId('result'+g).textContent=raceTick<Math.max(l,r)?'':conclusion+(l===r?'Jumlah langkah sama.':racers[l<r?j:j+1]+' memakai '+Math.abs(l-r)+' langkah lebih sedikit pada contoh ini.')
+ }
+}
+function runRace(){
+ stop();pauseStory();haltRace()
+ if(raceTick===limit)raceTick=0
+ raceTimer=setInterval(()=>{raceTick++;drawRace()},+pace.value)
+ drawRace()
+}
+racePlay.onclick=()=>{if(raceTimer){haltRace();drawRace()}else runRace()}
+oneStep.onclick=()=>{haltRace();raceTick=Math.min(limit,raceTick+1);drawRace()}
+raceReset.onclick=()=>prepareRace(false)
+pace.onchange=()=>{if(raceTimer)runRace()}
+amount.onchange=orderType.onchange=shuffleRace.onclick=()=>prepareRace()
+pair.onchange=()=>prepareRace(false)
+prepareRace()
 </script></html>
+
 
 
