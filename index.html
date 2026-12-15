@@ -1,10 +1,10 @@
 <!doctype html><html lang=id><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>AlgoLab • MCS101</title>
 <style>
 *{box-sizing:border-box}body{margin:auto;max-width:1140px;padding:0 4%;background:#f6f7f2;color:#132d32;font:16px/1.55 system-ui}header,nav,.controls,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #ccd6cf;justify-content:space-between}a{color:inherit}strong{font-size:21px}small,label{font:bold 12px monospace;letter-spacing:1px}h1{font-size:clamp(30px,5vw,54px);letter-spacing:-.05em;line-height:1.08;margin:32px 0 14px}p{margin:8px 0 20px}button,select{border:1px solid #ccd6cf;padding:11px 16px;font:600 14px system-ui;border-radius:12px;background:white;color:inherit;cursor:pointer}button:hover,.active{background:#17383d;color:white}button:disabled{opacity:.4}main{display:grid;grid-template-columns:2fr 1fr;margin:20px 0;background:white;border-radius:24px;overflow:hidden;border:1px solid #dde2da}section,aside{padding:clamp(16px,3vw,32px);min-width:0}section{background:radial-gradient(#315055 1px,transparent 1px) 0 0/18px 18px,#102e34;color:white}section small{color:#bcf887}h2{line-height:1.25;margin:12px 0;font-size:24px}#chart{height:228px;position:relative;margin:20px 0}.bar{position:absolute;bottom:0;border-radius:8px;background:#76dacf;color:#102e34;font-weight:bold;text-align:center;padding-top:6px;transition:all .45s;font-size:clamp(12px,2vw,18px)}.hot,#play{background:#c1f785;color:#102e34}.dim{opacity:.24}.controls>*{color:#143239;padding:10px 13px}input{width:100%;accent-color:#bef27c;margin:16px 0}aside label{color:#17685d}#reason{min-height:128px}details{background:white;padding:18px;border-radius:14px;margin:12px 0}summary{font-weight:bold;cursor:pointer}footer{padding:24px 0;font-size:13px}#count{float:right}.row{justify-content:space-between} @media(max-width:760px){main{display:block}#chart{height:190px}#reason{min-height:0}nav button{flex:1;padding:10px 8px;white-space:nowrap}header small{display:none}}
-article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}article p:last-child{margin-bottom:0}article a{font-size:14px}nav{margin-top:20px}</style>
+article{background:#e4efe9;padding:18px 22px;border-radius:16px;margin:16px 0}article p:last-child{margin-bottom:0}article a{font-size:14px}nav{margin-top:20px}.demo{display:grid;grid-template-columns:1.6fr 1fr;align-items:center;gap:18px;margin:18px 0;background:#fff;padding:14px;border-radius:16px}#stage{width:100%;text-anchor:middle;font-weight:700;background:#f4f8f5;border-radius:12px}.piece{transition:transform .65s ease,opacity .4s}#runStory{background:#164641;color:white}#caption{min-height:76px;font-weight:600}@media(max-width:800px){.demo{grid-template-columns:1fr;padding:8px}#story{padding:12px}.demo button{padding:10px}.demo .controls{gap:5px}}@media(prefers-reduced-motion:reduce){.piece,.bar{transition:none}}</style>
 <header><strong>⌘ AlgoLab</strong><small>MCS101 / TOPICS IN PROGRAMMING</small><a href="https://github.com/baskara89" target=_blank rel=noopener>GitHub · baskara89 ↗</a></header>
 <h1>Pecah atau perkecil?</h1><p>Modul 12 · Ikuti perubahan data dan temukan alasan di balik setiap langkah.</p>
-<article><b>Mengapa belajar empat algoritma ini?</b><p>Algoritma adalah urutan langkah untuk menyelesaikan pekerjaan. Coba tanyakan, “Setelah langkah ini, apa yang masih harus saya kerjakan?”</p><p>Merge Sort mengurutkan <b>kedua bagian</b>. Tiga cara lainnya menyisakan <b>satu pekerjaan yang lebih kecil</b>. Insertion Sort menyisakan satu benda lebih sedikit untuk disisipkan, Binary Search menyisakan sekitar separuh pilihan, dan Euclid memakai sisa pembagian. Pilih satu untuk mencoba.</p></article><nav id=tabs></nav><article id=story></article><main><section><small id=count></small><small id=kind></small><h2 id=action></h2><div id=chart></div><div class=row><span id=legend></span><small id=cost></small></div>
+<article><b>Mengapa belajar empat algoritma ini?</b><p>Algoritma adalah urutan langkah untuk menyelesaikan pekerjaan. Coba tanyakan, “Setelah langkah ini, apa yang masih harus saya kerjakan?”</p><p>Merge Sort mengurutkan <b>kedua bagian</b>. Tiga cara lainnya menyisakan <b>satu pekerjaan yang lebih kecil</b>. Insertion Sort menyisakan satu benda lebih sedikit untuk disisipkan, Binary Search menyisakan sekitar separuh pilihan, dan Euclid memakai sisa pembagian. Pilih satu untuk mencoba.</p></article><nav id=tabs></nav><article id=story><div id=intro></div><div class=demo><svg id=stage viewBox="0 0 500 252" aria-label="Animasi contoh sehari-hari"></svg><div><label id=progressText></label><p id=caption aria-live=polite></p><div class=controls><button id=backStory aria-label="Langkah contoh sebelumnya">◀</button><button id=runStory>▶ Putar contoh</button><button id=forwardStory aria-label="Langkah contoh berikutnya">▶</button></div></div></div><div id=notes></div></article><h2>Simulasi angka</h2><main><section><small id=count></small><small id=kind></small><h2 id=action></h2><div id=chart></div><div class=row><span id=legend></span><small id=cost></small></div>
 <input type=range min=0 id=seek aria-label="Langkah animasi"><div class=controls><button id=reset aria-label="Ulang dari awal">↺</button><button id=prev aria-label=Sebelumnya>◀</button><button id=play>▶ Putar</button><button id=next aria-label=Berikutnya>▶</button><select id=speed aria-label=Kecepatan><option value=4400>0.5×</option><option value=2200 selected>1×</option><option value=1100>2×</option></select></div></section>
 <aside aria-live=polite><label>WHY / MENGAPA?</label><h2 id=title></h2><p id=reason></p><hr><p id=caseText></p><button id=random>⤨ Contoh lain</button></aside></main>
 <details><summary>Bagaimana mengenali strategi di soal lain?</summary><p>Hitung berapa submasalah yang benar-benar dikerjakan. Merge Sort mengurutkan kedua sisi dan menggabungkannya. Binary Search hanya melanjutkan satu sisi meski data juga dibagi dua.</p>Contoh lain dalam modul<ul><li>MinMaks membandingkan minimum dari dua bagian, lalu maksimum keduanya.</li><li>Closest Pair juga memeriksa pita di batas dua bagian karena pasangan terdekat bisa berada di sisi berbeda.</li><li>Convex Hull menggabungkan dua selubung cembung melalui garis singgung atas dan bawah.</li><li>Konversi desimal ke biner bisa memecah bilangan menjadi blok bit tinggi dan rendah. Panjang blok rendah perlu dijaga dengan nol di depan.</li></ul></details>
@@ -15,14 +15,70 @@ const names=['Merge Sort','Insertion Sort','Binary Search','Euclid'],base=[72,45
 let mode=0,frames=[],i=0,timer,data=base,ab=[56,24]
 names.forEach((n,k)=>{let b=document.createElement('button');b.textContent=n;b.onclick=()=>init(k);tabs.append(b)})
 const stories=[
-['Menggabungkan dua antrean','Dua loket tutup dan semua orang harus bergabung di satu loket. Nomor antrean di baris pertama 2, 6, 9 dan di baris kedua 1, 4, 8. Bandingkan dua orang paling depan, lalu panggil nomor yang lebih kecil. Urutannya menjadi 1, 2, 4, 6, 8, 9.','Semua orang harus dilayani. Itulah alasan kedua baris tetap dipakai. Animasi memperlihatkan cara membagi data sampai tiap kelompok berisi satu angka, lalu menggabungkannya seperti dua antrean tadi.','Pada 1945, John von Neumann mengembangkan Merge Sort pada masa awal komputer elektronik.','https://web.pdx.edu/~arhodes/alg6.pdf#page=14'],
-['Merapikan kartu di tangan','Kartu di tanganmu sudah berurutan 2, 5, 9. Kamu mendapat kartu 4. Geser 5 dan 9 ke kanan, lalu selipkan 4 setelah 2. Sekarang urutannya 2, 4, 5, 9.','Kartu lama sudah rapi. Setiap kali satu kartu masuk, kamu hanya perlu mencari tempatnya. Cara ini praktis untuk sedikit kartu atau data yang hampir berurutan.','Pada 1946, John Mauchly sudah membahas cara menyisipkan data dalam pengurutan dengan komputer.','https://www.linux.ime.usp.br/~orem/notas-de-aula/mac121/8-ordenacao.html'],
-['Mencari halaman 70','Buka buku 100 halaman di halaman 50. Karena 70 lebih besar, abaikan halaman 1–50. Coba halaman 75. Kini kamu cukup mencari di halaman 51–74. Ulangi sampai ketemu.','Nomor halaman berurutan. Sekali melihat angka di tengah, kamu tahu sisi mana yang bisa dilewati. Kalau halamannya acak, petunjuk ini hilang.','Pada 1946, John Mauchly membahas pencarian dengan membagi dua dalam tulisan awal tentang pemrograman komputer.','https://cases.justia.com/federal/district-courts/texas/txedce/2%3A2007cv00486/106532/78/4.pdf#page=36'],
-['Membagi camilan tanpa sisa','Ada 56 roti dan 24 kotak susu. Berapa paket identik paling banyak yang bisa dibuat? Dari 56 ambil dua kelompok berisi 24, tersisa 8. Karena 24 habis dibagi 8, kamu bisa membuat 8 paket. Masing-masing berisi 7 roti dan 3 kotak susu.','Jumlah paket harus bisa membagi kedua persediaan tanpa sisa. Setiap pembagi 56 dan 24 juga membagi sisanya, yaitu 8. Jadi cukup lanjutkan dengan 24 dan 8. Angka terbesar yang membagi keduanya disebut faktor persekutuan terbesar (FPB).','Sekitar 300 SM, Euklides menuliskan cara mencari ukuran bersama terbesar dalam buku Elements. Animasi ini memakai bentuk modern dengan sisa pembagian.','https://www.math.clemson.edu/~macaule/classes/m20_math4120/slides/math4120_slides_section7_h.pdf#page=36']]
+['Dua antrean, satu loket','Dua baris sudah urut. Siapa yang harus dipanggil lebih dulu?','Cukup bandingkan orang terdepan di tiap baris. Orang di belakang pasti punya nomor lebih besar. Ini tahap penggabungan dalam Merge Sort.','Pada 1945, John von Neumann mengembangkan Merge Sort pada masa awal komputer elektronik. Idenya adalah mengurutkan daftar pendek lalu menggabungkannya sampai menjadi satu daftar panjang.'],
+['Menyelipkan kartu baru','Kamu memegang kartu 2, 5, dan 9. Di mana tempat kartu 4?','Kartu lama sudah urut. Cukup geser kartu yang lebih besar dari 4, lalu sisipkan 4 di ruang kosong.','Pada 1946, John Mauchly membahas cara mengurutkan data dengan komputer melalui penyisipan. Cara ini mirip kebiasaan pemain kartu yang merapikan kartu satu per satu.'],
+['Mencari halaman 70','Buku ini punya 100 halaman. Bisakah kamu menemukan halaman 70 tanpa membuka satu per satu?','Halaman selalu berurutan. Jika angka yang terlihat terlalu kecil, semua halaman sebelumnya juga pasti terlalu kecil. Begitu pula sebaliknya.','Pada 1946, John Mauchly membahas pencarian dengan membagi dua dalam tulisan awal tentang pemrograman. Metode ini menunjukkan bagaimana komputer bisa mencari informasi dalam daftar terurut dengan sedikit pemeriksaan.'],
+['Membagi camilan tanpa sisa','Ada 56 roti dan 24 kotak susu. Berapa paket terbanyak dengan isi yang sama persis?','Jumlah paket harus membagi habis kedua stok. Jika 56 dan 24 bisa dibagi rata, selisihnya juga bisa. Kita bisa terus mengurangi sampai menemukan faktor persekutuan terbesar (FPB).','Sekitar 300 SM, Euklides menjelaskan cara mencari pembagi bersama terbesar dalam Buku VII Elements. Dulu caranya dengan pengurangan berulang. Sekarang kita bisa mempercepatnya dengan mengambil sisa pembagian.']]
+let step=0,clockId,scenes=[],parts=[]
+function pauseStory(){clearInterval(clockId);clockId=null;runStory.textContent='▶ Putar contoh'}
+function scene(k){
+pauseStory();step=0;scenes=[];parts=[]
+let [heading,question,why,hist]=stories[k]
+intro.innerHTML='<label>CONTOH SEHARI-HARI</label><h2>'+heading+'</h2>'+question
+notes.innerHTML='<p><b>Mengapa cara ini cocok?</b> '+why+'</p><p><b>Sejarah singkat.</b> '+hist+'</p>'
+let background='',items=''
+const txt=(x,y,t,size=19,c='#12373a')=>'<text x="'+x+'" y="'+y+'" font-size="'+size+'" fill="'+c+'">'+t+'</text>'
+function item(mark){items+='<g class="piece">'+mark+'</g>'}
+function frame(msg,positions){scenes.push({msg,positions})}
+if(k===0){
+let nums=[2,6,9,1,4,8],order=[1,2,4,6,8,9]
+background=txt(120,28,'Baris A')+txt(380,28,'Baris B')+txt(250,150,'Urutan dipanggil')+'<path d="M20 160H480" stroke="#97b7af"/>'
+nums.forEach((n,j)=>item('<circle cy="-19" r="12" fill="#b76a43"/><rect x="-23" y="-5" width="46" height="36" rx="13" fill="'+(j<3?'#126662':'#494e94')+'"/>'+txt(0,20,n,22,'white')))
+for(let s=0;s<=6;s++){
+let left=nums.filter(n=>order.indexOf(n)>=s),a=left.find(n=>nums.indexOf(n)<3),b=left.find(n=>nums.indexOf(n)>=3)
+frame(s===6?'Selesai! Urutannya 1, 2, 4, 6, 8, 9. Semua orang mendapat giliran.':(a&&b?'Bandingkan '+a+' dan '+b+'. Nomor '+Math.min(a,b)+' dipanggil berikutnya.':'Satu baris sudah kosong. Panggil nomor '+(a||b)+' yang tersisa.'),nums.map((n,j)=>{let pos=order.indexOf(n);return pos<s?[55+78*pos,205]:[48+260*Math.floor(j/3)+left.filter(x=>Math.floor(nums.indexOf(x)/3)===Math.floor(j/3)&&x<n).length*72,78,n===a||n===b?1:.55]}))
+}}
+if(k===1){
+background=txt(250,25,'Kartu baru')+txt(250,146,'Kartu di tangan')
+;[2,5,9,4].forEach((n,j)=>item('<rect x="-33" y="-40" width="66" height="80" rx="9" stroke="#28726b" stroke-width="2" fill="'+(j===3?'#ffdc88':'white')+'"/>'+txt(0,5,n,32)+txt(0,29,j%2?'♥':'♠',19,j%2?'#b93544':'#163b44')))
+;['Ambil kartu 4. Mulai dari kartu paling kanan.','9 lebih besar dari 4. Geser 9 ke kanan.','5 juga lebih besar dari 4. Geser 5 ke kanan.','2 lebih kecil dari 4. Selipkan 4 setelah 2. Sekarang urutannya 2, 4, 5, 9.'].forEach((m,s)=>frame(m,[[100,199],[s>=2?300:200,199],[s>=1?400:300,199],s===3?[200,199]:[s===0?300:200,76]]))
+}
+if(k===2){
+background='<rect x="100" y="22" width="300" height="145" rx="10" fill="#17645f"/><path d="M111 28H389V155H111Z" fill="white"/><path d="M250 28V155" stroke="#adc5be" stroke-width="4"/>'+txt(180,86,'Cari')+txt(180,126,'70',36)+txt(320,72,'Dibuka')+txt(26,237,'1')+txt(466,237,'100')
+let l=1,r=100
+for(;;){let m=Math.floor((l+r)/2);item(txt(0,0,m,40));frame(m===70?'Ketemu! Hanya perlu '+(scenes.length+1)+' kali membuka buku.':m+' terlalu '+(m<70?'kecil. Lanjut ke halaman '+(m+1)+'–'+r:'besar. Lanjut ke halaman '+l+'–'+(m-1))+'.',[]);scenes.at(-1).range=[l,r];if(m===70)break;if(m<70)l=m+1;else r=m-1}
+background+='<rect x="30" y="184" width="440" height="18" rx="8" fill="#d0deda"/>'
+item('<rect width="440" height="18" rx="4" fill="#17887b"/>')
+scenes.forEach(({range:[a,b],positions:p},s)=>{scenes.forEach((_,j)=>p.push([320+(j-s)*40,125,j===s?1:0]));p.push([30+4.4*(a-1),184,1,(b-a+1)/100])})
+}
+if(k===3){
+for(let j=0;j<8;j++)item('<rect x="-52" y="-41" width="104" height="84" rx="10" fill="#ffefc9" stroke="#bd8746"/>'+txt(0,30,'Paket '+(j+1),14))
+for(let j=0;j<80;j++)item(txt(0,0,j<56?'🍞':'🥛',17))
+;['Mulai dengan 56 roti dan 24 susu. Kita cari jumlah paket yang bisa membagi keduanya.','Pisahkan 24 roti ke kiri. Di kanan masih ada 32 roti.','Pisahkan 24 roti lagi ke tengah. Tersisa 8 roti di kanan.','24 susu bisa dibagi menjadi 3 kelompok berisi 8. Jadi 8 adalah jumlah paket terbanyak.','Bagi 56 roti ke 8 paket. Tiap paket mendapat 7 roti.','Tambahkan 3 susu ke tiap paket. Semua 8 paket sama isinya dan tidak ada sisa.'].forEach((m,s)=>{
+let box=j=>[64+124*(j%4),53+100*Math.floor(j/4)]
+let p=Array.from({length:8},(_,j)=>[...box(j),s>=4?1:0])
+for(let j=0;j<80;j++){
+let milk=j>=56,n=milk?j-56:j,b=Math.floor(n/(milk?3:7)),q=milk?7+n%3:n%7,[x,y]=box(b)
+if(s>=5||s===4&&!milk)p.push([x-38+19*(q%5),y-14+21*Math.floor(q/5)])
+else if(milk)p.push(s===3?[19+165*Math.floor(n/8)+18*(n%8),219]:[20+n*20,229])
+else if(n<24*s)p.push([20+165*Math.floor(n/24)+19*(n%8),50+36*Math.floor(n%24/8)])
+else p.push([20+165*s+19*((n-24*s)%(s?8:14)),50+36*Math.floor((n-24*s)/(s?8:14))])
+}frame(m,p)})
+}
+stage.innerHTML=background+items;parts=Array.from(stage.querySelectorAll('.piece'));paint()
+}
+function paint(){
+let f=scenes[step]
+parts.forEach((g,j)=>{let [x,y,o=1,w=1]=f.positions[j];g.style.transform='translate('+x+'px,'+y+'px) scaleX('+w+')';g.style.opacity=o})
+caption.textContent=f.msg;progressText.textContent=(step+1)+' / '+scenes.length
+backStory.disabled=!step;forwardStory.disabled=step===scenes.length-1
+if(forwardStory.disabled){pauseStory();runStory.textContent='↺ Putar ulang'}
+}
+backStory.onclick=()=>{pauseStory();step--;paint()}
+forwardStory.onclick=()=>{pauseStory();step++;paint()}
+runStory.onclick=()=>{if(clockId)return pauseStory();stop();if(forwardStory.disabled)step=0;paint();runStory.textContent='Ⅱ Jeda';clockId=setInterval(()=>{step++;paint()},3500)}
 function init(k){
-let [heading,example,why,historyText,url]=stories[k]
-story.innerHTML='<label>CONTOH SEHARI-HARI</label><h2>'+heading+'</h2><p>'+example+'</p><p><b>Mengapa cara ini cocok?</b> '+why+'</p><p><b>Sejarah singkat.</b> '+historyText+' <a target="_blank" rel="noopener" href="'+url+'">Sumber ↗</a></p>'
-
+scene(k)
 stop();mode=k;frames=[];i=0;chart.replaceChildren()
 Array.from(tabs.children).forEach((b,j)=>b.className=j===k?'active':'')
 kind.textContent=['DIVIDE & CONQUER','DECREASE · KONSTAN','DECREASE · FAKTOR','DECREASE · VARIABEL'][k]
@@ -66,10 +122,11 @@ b.className='bar '+(j<f.l||j>=f.r?'dim':f.h.includes(j)?'hot':'')
 b.textContent=x;b.style.height=20+x*.78+'%';b.style.width=92/n-1+'%';b.style.left=4+j*92/n+(f.g?(j<f.g?-2:2):0)+'%'})}
 function stop(){clearInterval(timer);timer=null;play.textContent='▶ Putar'}
 function go(j){i=+j;render();if(next.disabled)stop()}
-function start(){if(next.disabled)go(0);play.textContent='Ⅱ Jeda';timer=setInterval(()=>go(i+1),+speed.value)}
+function start(){pauseStory();if(next.disabled)go(0);play.textContent='Ⅱ Jeda';timer=setInterval(()=>go(i+1),+speed.value)}
 play.onclick=()=>timer?stop():start();speed.onchange=()=>{if(timer){stop();start()}}
 seek.oninput=()=>{stop();go(seek.value)};reset.onclick=()=>{stop();go(0)};next.onclick=()=>{stop();go(i+1)};prev.onclick=()=>{stop();go(i-1)}
 random.onclick=()=>{data=Array.from({length:8},(_,j)=>12+j*11+Math.floor(Math.random()*10)).sort(()=>Math.random()-.5);ab=[60+6*Math.floor(Math.random()*7),12+6*Math.floor(Math.random()*7)];init(mode)}
 init(0)
 </script></html>
+
 
